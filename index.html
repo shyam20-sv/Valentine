@@ -69,10 +69,10 @@ button{
 }
 
 img{
-  width:220px;
-  height:260px;
+  width:180px;
+  height:230px;
   border-radius:20px;
-  margin:10px;
+  margin:8px;
   object-fit:cover;
   box-shadow:0 10px 20px rgba(0,0,0,0.2);
 }
@@ -104,7 +104,7 @@ img{
 </head>
 <body>
 
-<!-- BACKGROUND MUSIC -->
+<!-- MUSIC -->
 <audio id="music" loop>
   <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
 </audio>
@@ -115,29 +115,31 @@ img{
   <button onclick="playMusic(); nextScreen(2)">Continue 💖</button>
 </div>
 
-<!-- SCREEN 2 QUIZ -->
+<!-- SCREEN 2 -->
 <div class="screen" id="screen2">
   <h1>Mini Love Quiz 😜</h1>
   <p>Who loves Pooja the most?</p>
   <button onclick="nextScreen(3)">Shyam obviously 😎</button>
 </div>
 
-<!-- SCREEN 3 BALLOONS -->
+<!-- SCREEN 3 -->
 <div class="screen" id="screen3">
   <h1>Pop the Love Balloons 🎈</h1>
   <p>Tap balloons before they fly away!</p>
   <button onclick="nextScreen(4)">Next 💕</button>
 </div>
 
-<!-- SCREEN 4 PHOTOS -->
+<!-- SCREEN 4 MEMORIES -->
 <div class="screen" id="screen4">
   <h1>Our Cute Memories 📸</h1>
   <img src="https://picsum.photos/300/400?random=1">
   <img src="https://picsum.photos/300/400?random=2">
+  <img src="https://picsum.photos/300/400?random=3">
+  <img src="https://picsum.photos/300/400?random=4">
   <button onclick="nextScreen(5)">Final Question 😍</button>
 </div>
 
-<!-- SCREEN 5 PROPOSAL -->
+<!-- SCREEN 5 -->
 <div class="screen" id="screen5">
   <h1>Will You Be My Forever Pondatti? 💍</h1>
   <button class="yes" onclick="finalLove()">Yes 😍</button>
@@ -162,24 +164,8 @@ function type(){
 }
 type();
 
-// Play music after button click
 function playMusic(){
   document.getElementById("music").play();
-}
-
-// Moving NO button (works on mobile touch)
-const noBtn=document.getElementById("noBtn");
-noBtn.addEventListener("touchstart",moveNo);
-noBtn.addEventListener("mouseover",moveNo);
-
-function moveNo(){
-  noBtn.style.left=Math.random()*70+"vw";
-  noBtn.style.top=Math.random()*70+"vh";
-}
-
-// Final popup
-function finalLove(){
-  alert("Hehehe I knew it 😎💖 Love you forever Pondatti ❤️");
 }
 
 // Floating hearts
@@ -193,7 +179,18 @@ function createHeart(){
 }
 setInterval(createHeart,700);
 
-// Balloons
+// Balloon quotes
+const quotes=[
+  "You and me = forever ❤️",
+  "My favorite place is next to you 🥰",
+  "You are my happy place 💕",
+  "Life is better with you 😘",
+  "You stole my heart 😜",
+  "Forever my Pondatti 💍",
+  "Our love story is my favorite 📖",
+  "I choose you. Always. 💖"
+];
+
 function createBalloon(){
   const balloon=document.createElement("div");
   balloon.classList.add("balloon");
@@ -202,13 +199,42 @@ function createBalloon(){
   document.body.appendChild(balloon);
 
   balloon.onclick=()=>{
+    const randomQuote = quotes[Math.floor(Math.random()*quotes.length)];
     balloon.innerHTML="💥";
-    setTimeout(()=>balloon.remove(),300);
+
+    const quoteBox=document.createElement("div");
+    quoteBox.innerHTML=randomQuote;
+    quoteBox.style.position="absolute";
+    quoteBox.style.left=balloon.style.left;
+    quoteBox.style.bottom="40%";
+    quoteBox.style.background="white";
+    quoteBox.style.padding="10px";
+    quoteBox.style.borderRadius="20px";
+    quoteBox.style.boxShadow="0 5px 15px rgba(0,0,0,0.2)";
+    quoteBox.style.fontSize="14px";
+
+    document.body.appendChild(quoteBox);
+
+    setTimeout(()=>{
+      balloon.remove();
+      quoteBox.remove();
+    },1500);
   };
 
   setTimeout(()=>balloon.remove(),6000);
 }
 setInterval(createBalloon,1000);
+
+// NO button shrink
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("click",()=>{
+  noBtn.style.transition="0.5s";
+  noBtn.style.transform="scale(0)";
+});
+
+function finalLove(){
+  alert("Hehehe I knew it 😎💖 Love you forever Pondatti ❤️");
+}
 </script>
 
 </body>
