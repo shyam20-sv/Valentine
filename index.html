@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Fredoka',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ffd6e0,#ffe5ec);
+  overflow:hidden;
+  text-align:center;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.screen{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  width:100%;
+}
+
+.active{
+  display:flex;
+}
+
+h1{
+  color:#ff4d6d;
+  margin-bottom:15px;
+}
+
+p{
+  margin-bottom:15px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  font-size:16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+.no{
+  background:gray;
+  color:white;
+  position:absolute;
+}
+
+img{
+  width:220px;
+  height:260px;
+  border-radius:20px;
+  margin:10px;
+  object-fit:cover;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.balloon{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+  animation:fly 6s linear forwards;
+}
+
+@keyframes fly{
+  0%{bottom:-50px;}
+  100%{bottom:110%;}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <h1 id="typing"></h1>
+  <button onclick="playMusic(); nextScreen(2)">Continue 💖</button>
+</div>
+
+<!-- SCREEN 2 QUIZ -->
+<div class="screen" id="screen2">
+  <h1>Mini Love Quiz 😜</h1>
+  <p>Who loves Pooja the most?</p>
+  <button onclick="nextScreen(3)">Shyam obviously 😎</button>
+</div>
+
+<!-- SCREEN 3 BALLOONS -->
+<div class="screen" id="screen3">
+  <h1>Pop the Love Balloons 🎈</h1>
+  <p>Tap balloons before they fly away!</p>
+  <button onclick="nextScreen(4)">Next 💕</button>
+</div>
+
+<!-- SCREEN 4 PHOTOS -->
+<div class="screen" id="screen4">
+  <h1>Our Cute Memories 📸</h1>
+  <img src="https://picsum.photos/300/400?random=1">
+  <img src="https://picsum.photos/300/400?random=2">
+  <button onclick="nextScreen(5)">Final Question 😍</button>
+</div>
+
+<!-- SCREEN 5 PROPOSAL -->
+<div class="screen" id="screen5">
+  <h1>Will You Be My Forever Pondatti? 💍</h1>
+  <button class="yes" onclick="finalLove()">Yes 😍</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<script>
+function nextScreen(num){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("screen"+num).classList.add("active");
+}
+
+// Typing animation
+const text="Hey Pooja 😜 I have something important to tell you...";
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+
+// Play music after button click
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+// Moving NO button (works on mobile touch)
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("touchstart",moveNo);
+noBtn.addEventListener("mouseover",moveNo);
+
+function moveNo(){
+  noBtn.style.left=Math.random()*70+"vw";
+  noBtn.style.top=Math.random()*70+"vh";
+}
+
+// Final popup
+function finalLove(){
+  alert("Hehehe I knew it 😎💖 Love you forever Pondatti ❤️");
+}
+
+// Floating hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,700);
+
+// Balloons
+function createBalloon(){
+  const balloon=document.createElement("div");
+  balloon.classList.add("balloon");
+  balloon.innerHTML="🎈";
+  balloon.style.left=Math.random()*100+"vw";
+  document.body.appendChild(balloon);
+
+  balloon.onclick=()=>{
+    balloon.innerHTML="💥";
+    setTimeout(()=>balloon.remove(),300);
+  };
+
+  setTimeout(()=>balloon.remove(),6000);
+}
+setInterval(createBalloon,1000);
+</script>
+
+</body>
+</html>
