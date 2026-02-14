@@ -8,12 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:'Fredoka',sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Fredoka',sans-serif;}
 
 body{
   background:linear-gradient(135deg,#ffd6e0,#ffe5ec);
@@ -23,6 +18,7 @@ body{
   display:flex;
   justify-content:center;
   align-items:center;
+  transition:1s;
 }
 
 .screen{
@@ -34,21 +30,13 @@ body{
   width:100%;
 }
 
-.active{
-  display:flex;
-}
+.active{display:flex;}
 
-h1{
-  color:#ff4d6d;
-  margin-bottom:15px;
-}
-
-p{
-  margin-bottom:15px;
-}
+h1{color:#ff4d6d;margin-bottom:15px;}
+p{margin-bottom:15px;}
 
 button{
-  padding:10px 20px;
+  padding:12px 25px;
   border:none;
   border-radius:30px;
   margin:10px;
@@ -57,24 +45,33 @@ button{
   font-weight:bold;
 }
 
-.yes{
-  background:#ff4d6d;
-  color:white;
+.yes{background:#ff4d6d;color:white;}
+.no{background:gray;color:white;position:absolute;}
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
-.no{
-  background:gray;
-  color:white;
-  position:absolute;
-}
-
-img{
-  width:180px;
-  height:230px;
-  border-radius:20px;
-  margin:8px;
+.memory-grid img{
+  width:100%;
+  height:160px;
+  border-radius:15px;
   object-fit:cover;
-  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.balloon{
+  position:absolute;
+  font-size:55px;
+  cursor:pointer;
+  animation:fly 10s linear forwards;
+}
+
+@keyframes fly{
+  0%{bottom:-60px;}
+  100%{bottom:110%;}
 }
 
 .heart{
@@ -89,22 +86,21 @@ img{
   100%{transform:translateY(-10vh);opacity:0;}
 }
 
-.balloon{
+/* Fireworks */
+.firework{
   position:absolute;
-  font-size:30px;
-  cursor:pointer;
-  animation:fly 6s linear forwards;
+  font-size:40px;
+  animation:explode 1s ease-out forwards;
 }
 
-@keyframes fly{
-  0%{bottom:-50px;}
-  100%{bottom:110%;}
+@keyframes explode{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(2);opacity:0;}
 }
 </style>
 </head>
 <body>
 
-<!-- MUSIC -->
 <audio id="music" loop>
   <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
 </audio>
@@ -122,20 +118,22 @@ img{
   <button onclick="nextScreen(3)">Shyam obviously 😎</button>
 </div>
 
-<!-- SCREEN 3 -->
+<!-- SCREEN 3 BALLOONS -->
 <div class="screen" id="screen3">
   <h1>Pop the Love Balloons 🎈</h1>
-  <p>Tap balloons before they fly away!</p>
+  <p>Tap balloons to reveal cute love messages!</p>
   <button onclick="nextScreen(4)">Next 💕</button>
 </div>
 
 <!-- SCREEN 4 MEMORIES -->
 <div class="screen" id="screen4">
   <h1>Our Cute Memories 📸</h1>
-  <img src="https://picsum.photos/300/400?random=1">
-  <img src="https://picsum.photos/300/400?random=2">
-  <img src="https://picsum.photos/300/400?random=3">
-  <img src="https://picsum.photos/300/400?random=4">
+  <div class="memory-grid">
+    <img src="https://picsum.photos/300/400?random=1">
+    <img src="https://picsum.photos/300/400?random=2">
+    <img src="https://picsum.photos/300/400?random=3">
+    <img src="https://picsum.photos/300/400?random=4">
+  </div>
   <button onclick="nextScreen(5)">Final Question 😍</button>
 </div>
 
@@ -152,7 +150,7 @@ function nextScreen(num){
   document.getElementById("screen"+num).classList.add("active");
 }
 
-// Typing animation
+// Typing effect
 const text="Hey Pooja 😜 I have something important to tell you...";
 let i=0;
 function type(){
@@ -177,18 +175,18 @@ function createHeart(){
   document.body.appendChild(heart);
   setTimeout(()=>heart.remove(),5000);
 }
-setInterval(createHeart,700);
+setInterval(createHeart,800);
 
 // Balloon quotes
 const quotes=[
-  "You and me = forever ❤️",
-  "My favorite place is next to you 🥰",
   "You are my happy place 💕",
-  "Life is better with you 😘",
+  "Forever us ❤️",
+  "My world = You 🌎",
+  "I choose you every day 💖",
   "You stole my heart 😜",
-  "Forever my Pondatti 💍",
-  "Our love story is my favorite 📖",
-  "I choose you. Always. 💖"
+  "Life is beautiful with you 🌸",
+  "My Pondatti forever 💍",
+  "Our love is magical ✨"
 ];
 
 function createBalloon(){
@@ -198,32 +196,33 @@ function createBalloon(){
   balloon.style.left=Math.random()*100+"vw";
   document.body.appendChild(balloon);
 
-  balloon.onclick=()=>{
-    const randomQuote = quotes[Math.floor(Math.random()*quotes.length)];
+  balloon.onclick=(e)=>{
+    const quote = quotes[Math.floor(Math.random()*quotes.length)];
+
+    const box=document.createElement("div");
+    box.innerHTML=quote;
+    box.style.position="absolute";
+    box.style.left=e.clientX+"px";
+    box.style.top=e.clientY+"px";
+    box.style.background="white";
+    box.style.padding="10px";
+    box.style.borderRadius="20px";
+    box.style.boxShadow="0 5px 15px rgba(0,0,0,0.3)";
+    box.style.fontSize="14px";
+
+    document.body.appendChild(box);
+
     balloon.innerHTML="💥";
-
-    const quoteBox=document.createElement("div");
-    quoteBox.innerHTML=randomQuote;
-    quoteBox.style.position="absolute";
-    quoteBox.style.left=balloon.style.left;
-    quoteBox.style.bottom="40%";
-    quoteBox.style.background="white";
-    quoteBox.style.padding="10px";
-    quoteBox.style.borderRadius="20px";
-    quoteBox.style.boxShadow="0 5px 15px rgba(0,0,0,0.2)";
-    quoteBox.style.fontSize="14px";
-
-    document.body.appendChild(quoteBox);
 
     setTimeout(()=>{
       balloon.remove();
-      quoteBox.remove();
+      box.remove();
     },1500);
   };
 
-  setTimeout(()=>balloon.remove(),6000);
+  setTimeout(()=>balloon.remove(),10000);
 }
-setInterval(createBalloon,1000);
+setInterval(createBalloon,1500);
 
 // NO button shrink
 const noBtn=document.getElementById("noBtn");
@@ -232,8 +231,21 @@ noBtn.addEventListener("click",()=>{
   noBtn.style.transform="scale(0)";
 });
 
+// Fireworks
+function createFirework(){
+  const fire=document.createElement("div");
+  fire.classList.add("firework");
+  fire.innerHTML="🎆";
+  fire.style.left=Math.random()*100+"vw";
+  fire.style.top=Math.random()*100+"vh";
+  document.body.appendChild(fire);
+  setTimeout(()=>fire.remove(),1000);
+}
+
 function finalLove(){
-  alert("Hehehe I knew it 😎💖 Love you forever Pondatti ❤️");
+  document.body.style.background="black";
+  document.getElementById("screen5").innerHTML="<h1 style='color:white'>Yayyy ❤️ Forever Together 💍✨</h1>";
+  setInterval(createFirework,300);
 }
 </script>
 
